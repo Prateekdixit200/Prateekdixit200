@@ -1,0 +1,29 @@
+{
+  "name": "Prateek Dixit",
+  "username": "Prateekdixit200",
+  "location": "Lucknow, India",
+  "headline": "Data systems · Backend · Applied AI",
+  "summary": ["I turn raw data into useful insights, build APIs,", "and explore agent-powered automation."],
+  "portfolio": "https://prateek-os-portfolio.vercel.app/",
+  "projects": [
+    {"slug":"finance","category":"DATA SCIENCE","title":"Personal Finance Tracker","lines":["Investigating overspending with EDA, statistical","testing and leakage-aware model evaluation."],"stack":"PYTHON  /  PANDAS  /  SCIKIT-LEARN","repo":"personal-finance-tracker","icon":"chart","accent":"mint"},
+    {"slug":"users","category":"FULL-STACK","title":"User Management System","lines":["A deployed CRUD application with a React UI,","FastAPI REST endpoints and SQLite persistence."],"stack":"REACT  /  FASTAPI  /  SQLALCHEMY","repo":"Crud-app","icon":"api","accent":"blue"},
+    {"slug":"bigquery","category":"DATA TOOLING","title":"BigQuery Release Notes","lines":["A searchable dashboard that parses official","Google Cloud release notes from an XML feed."],"stack":"PYTHON  /  FLASK  /  JAVASCRIPT","repo":"bigquery-release-notes-viewer","icon":"feed","accent":"blue"},
+    {"slug":"expense","category":"AGENTIC AI","title":"Ambient Expense Agent","lines":["Expense review workflows combining AI risk","assessment with approval checkpoints."],"stack":"PYTHON  /  GOOGLE ADK  /  GEMINI","repo":"Ambient-Expense-Agent","icon":"agent","accent":"amber"},
+    {"slug":"browser","category":"AUTOMATION","title":"AI Browser Automation","lines":["An n8n workflow uses Gemini and cloud browser","automation to extract structured web data."],"stack":"N8N  /  GEMINI  /  TESTMU AI","repo":"n8n-testmuai-browser-automation","icon":"flow","accent":"amber"},
+    {"slug":"cine","category":"AGENTIC COMMERCE","title":"CineAgent","lines":["A conversational movie-commerce prototype","with mock merchants and safety checkpoints."],"stack":"GOOGLE ADK  /  FASTAPI  /  UCP & AP2","repo":"cineagent-adk-commerce","icon":"ticket","accent":"mint"}
+  ],
+  "skills": [
+    {"title":"LANGUAGES","items":["Python","SQL","JavaScript"]},
+    {"title":"DATA & ANALYTICS","items":["Pandas","NumPy","scikit-learn","Power BI","Excel"]},
+    {"title":"DATABASES & ETL","items":["MySQL","PostgreSQL","SQLite","Snowflake","Informatica"]},
+    {"title":"APPLICATIONS","items":["FastAPI","Flask","React","SQLAlchemy"]},
+    {"title":"CLOUD & AI","items":["BigQuery","Google ADK","Gemini","n8n","Git & GitHub"]}
+  ],
+  "experience": [
+    ["Capgemini","Data integration and SQL validation"],
+    ["SAS One","Project coordination and web analytics"],
+    ["Global Soil Research Laboratory","Business analysis and reporting"],
+    ["HCLTech","Enterprise IT support"]
+  ]
+}
