@@ -164,7 +164,7 @@ def fmt(v):
 
 
 def stats_card(p):
-    w,h=860,279
+    w,h=860,319
     b=rect(1,1,w-2,h-2,p["bg"],p["line"],14,1.3)
     b+=circ(25,21,3.5,p["mint"])+t(37,25,"PUBLIC GITHUB METRICS",p["mint"],11,700,True,spacing=".7")
     stamp="AWAITING FIRST SYNC" if STATS.get("status","").startswith("Awaiting") else f'AS OF {STATS["updated"]} UTC'
@@ -177,26 +177,24 @@ def stats_card(p):
         b+=rect(x+10,50,3,59,a,r=1.5)
         b+=t(x+21,63,label,a,10.5,700,True)
         b+=t(x+21,102,fmt(STATS.get(key)),p["ink"],30,750)
-    b+=rect(16,132,402,130,p["panel"],p["line"],8)
+    b+=rect(16,132,402,170,p["panel"],p["line"],8)
     b+=t(30,154,"CONTRIBUTION BREAKDOWN · 12 MO",p["mint"],10.5,700,True,spacing=".3")
     for i,(label,key) in enumerate([("Commit contributions","commits"),("Pull requests","pull_requests"),("Issues","issues")]):
-        y=180+i*26
+        y=184+i*36
         b+=t(30,y,label,p["muted"],13,500)
         b+=t(400,y,fmt(STATS.get(key)),p["ink"],15,700,anchor="end")
         if i<2: b+=line(30,y+8,400,y+8,p["line"])
-    b+=rect(430,132,414,130,p["panel"],p["line"],8)
+    b+=rect(430,132,414,170,p["panel"],p["line"],8)
     b+=t(444,154,"PRIMARY LANGUAGES · PUBLIC SOURCE REPOS",p["blue"],10,700,True)
     langs=STATS.get("languages") or []
     if not langs:
         b+=t(444,189,"Awaiting language data",p["muted"],13,500)
     else:
-        shown=langs[:3]
-        if len(langs)>3:
-            shown=shown+[{"name":"Other","count":sum(l["count"] for l in langs[3:])}]
+        shown=langs if len(langs)<=6 else langs[:5]+[{"name":"Other","count":sum(l["count"] for l in langs[5:])}]
         total=sum(l["count"] for l in langs)
         for i,entry in enumerate(shown):
-            y=174+i*23
-            a=p[["mint","blue","amber","faint"][i]]
+            y=174+i*21
+            a=p[["mint","blue","amber","mint","blue","faint"][i]]
             name=entry["name"] if len(entry["name"])<19 else entry["name"][:17]+"…"
             b+=t(444,y+9,name,p["ink"],12,550)
             b+=rect(596,y,181,10,p["chip"],r=3)
