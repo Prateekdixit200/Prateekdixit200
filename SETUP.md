@@ -27,10 +27,10 @@ If you initialize the remote with a starter README, clone it first and copy thes
 - Edit `profile.json` to change your name, featured work, links, skills, or professional background.
 - Run `python scripts/render.py` (or `python3 scripts/render.py`) from the repository root to regenerate the SVGs and README.
 - No Python packages, external image servers, personal tokens or GitHub Actions are required.
-- The HTML picture elements switch artwork based on the viewer's light/dark preference. Subtle SVG animation may depend on GitHub/browser handling; static artwork remains readable.
+- The HTML picture elements switch artwork based on the viewer's light/dark preference. SVG animations include a flowing data packet, sequential workflow signals, animated project icons, toolkit waveforms and a footer cursor. Support may depend on GitHub and browser handling; reduced-motion preferences are respected.
 - No unconfirmed email address or resume URL is publicized. Add them to the navigation after verifying your preferred contact details.
-- No profile view count is included: the reference uses a third-party tracker, which you can choose to add separately if desired.
+- No profile view count is included; a third-party tracker is optional.
 
 ## Notes
 
-The design is original and uses a systems-oriented graphic language rather than a clone of the inspiration. Project descriptions and repository URLs were checked against the public project READMEs. The portfolio URL was supplied by Prateek. The profile has six selected projects and links to the live portfolio.
+Project descriptions and repository URLs were checked against the public project READMEs. The portfolio URL was supplied by Prateek. The profile has six selected projects and links to the live portfolio.

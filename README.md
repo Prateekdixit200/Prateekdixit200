@@ -36,4 +36,3 @@ A few practical builds across data analytics, applications and AI workflows.
 
 <a href="https://prateek-os-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" /><img alt="Explore my portfolio and get in touch." src="assets/footer-light.svg" width="100%" /></picture></a>
 
-<sub>Original Prateek.OS profile artwork and layout; SVG-based README approach inspired by <a href="https://github.com/aahil-khan/aahil-khan">Aahil Khan</a>.</sub>

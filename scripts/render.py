@@ -30,7 +30,29 @@ def circ(x,y,r,fill,stroke="none"):
 def svg(w,h,body,desc,animated=False):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(desc,quote=True)}">
 <title>{escape(desc)}</title>
-<style>@keyframes dash {{to {{stroke-dashoffset:-36}}}} @keyframes breathe {{0%,100%{{opacity:.45}}50%{{opacity:1}}}} .flow{{animation:dash 3s linear infinite}}.pulse{{animation:breathe 3s ease-in-out infinite}} @media(prefers-reduced-motion:reduce){{.flow,.pulse{{animation:none}}}}</style>
+<style>
+@keyframes dash {{to {{stroke-dashoffset:-36}}}}
+@keyframes breathe {{0%,100%{{opacity:.5}}50%{{opacity:1}}}}
+@keyframes ring {{0%{{transform:scale(.75);opacity:.65}}85%,100%{{transform:scale(2.1);opacity:0}}}}
+@keyframes packet {{0%{{transform:translateY(0);opacity:0}}12%{{opacity:1}}86%{{opacity:1}}100%{{transform:translateY(76px);opacity:0}}}}
+@keyframes stage {{0%,23%,100%{{stroke-opacity:0}}9%,15%{{stroke-opacity:.8}}}}
+@keyframes sweep {{0%{{transform:translateX(0);opacity:0}}10%{{opacity:.85}}85%{{opacity:.85}}100%{{transform:translateX(690px);opacity:0}}}}
+@keyframes float {{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-2px)}}}}
+@keyframes arrow {{0%,72%,100%{{transform:translate(0,0)}}84%{{transform:translate(2px,-2px)}}}}
+@keyframes bars {{0%,100%{{opacity:.25;transform:scaleY(.55)}}50%{{opacity:.95;transform:scaleY(1)}}}}
+@keyframes blink {{0%,45%,100%{{opacity:.85}}55%,90%{{opacity:.15}}}}
+.flow{{animation:dash 3s linear infinite}}
+.pulse{{animation:breathe 3s ease-in-out infinite}}
+.status-ring{{transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out infinite}}
+.packet{{animation:packet 4.8s linear infinite}}
+.stage{{animation:stage 4.8s ease-in-out infinite}}
+.sweep{{animation:sweep 6s linear infinite}}
+.icon-motion{{animation:float 3.4s ease-in-out infinite}}
+.arrow-motion{{animation:arrow 4.6s ease-in-out infinite}}
+.bar-motion{{transform-box:fill-box;transform-origin:center bottom;animation:bars 2.3s ease-in-out infinite}}
+.cursor{{animation:blink 1.8s steps(2,end) infinite}}
+@media(prefers-reduced-motion:reduce){{.flow,.pulse,.status-ring,.packet,.stage,.sweep,.icon-motion,.arrow-motion,.bar-motion,.cursor{{animation:none!important}} .status-ring,.packet,.sweep{{opacity:0!important}}}}
+</style>
 {body}
 </svg>'''
 
@@ -44,13 +66,14 @@ def icon(kind,x,y,c):
       "flow":'<rect x="3" y="4" width="12" height="11" rx="2"/><rect x="22" y="21" width="12" height="11" rx="2"/><path d="M9 15v12h13M18 23l4 4-4 4"/>',
       "ticket":'<path d="M4 9h28v7a3 3 0 000 6v7H4v-7a3 3 0 000-6zM13 10v18" stroke-dasharray="0"/><path d="M22 14v10M17 19h10"/>'
     }[kind]
-    return f'<g transform="translate({x} {y})" color="{c}" stroke="{c}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{p}</g>'
+    return f'<g transform="translate({x} {y})" color="{c}" stroke="{c}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="icon-motion">{p}</g></g>'
 
 def hero(p):
     w,h=860,306
     b=rect(1,1,858,304,p["bg"],p["line"],19,1.5)
     # Deliberately off-center console layout: large identity plus data lineage panel.
     b+=rect(20,20,820,42,p["panel"],p["line"],8)
+    b+=f'<circle class="status-ring" cx="40" cy="41" r="5" fill="none" stroke="{p["mint"]}" stroke-width="1.4" opacity=".25"/>'
     b+=circ(40,41,4,p["mint"])+t(54,45,"PRATEEK.OS",p["ink"],13,700,True,spacing="1.3")
     b+=t(818,45,"PORTFOLIO / PROFILE",p["muted"],12,500,True,"end")
     b+=t(30,99,DATA["location"].upper(),p["mint"],13,600,True,spacing="1.4")
@@ -58,6 +81,7 @@ def hero(p):
     b+=t(30,193,DATA["headline"],p["blue"],19,600)
     for i,s in enumerate(DATA["summary"]): b+=t(30,224+i*23,s,p["muted"],17)
     b+=line(30,268,830,268,p["line"])
+    b+=f'<path class="sweep" d="M30 268h110" fill="none" stroke="{p["mint"]}" stroke-width="1.8" stroke-linecap="round" opacity="0"/>' 
     b+=t(30,291,"DATA IN  /  INSIGHT OUT",p["mint"],11,700,True,spacing=".8")
     b+=t(830,291,"PYTHON + SQL + SYSTEMS",p["muted"],11,600,True,"end")
     # A conceptual diagram, not a claim of live telemetry.
@@ -65,11 +89,13 @@ def hero(p):
     b+=t(558,102,"WORKFLOW",p["faint"],10,600,True,spacing="1.5")
     stages=[(117,"INGEST","01"),(155,"PROCESS","02"),(193,"SERVE","03")]
     b+='<path class="flow" d="M573 126V220" stroke="'+p["mint"]+'" stroke-width="2" stroke-dasharray="3 6" fill="none"/>'
-    for y,lab,num in stages:
+    for i,(y,lab,num) in enumerate(stages):
         b+=rect(589,y,223,30,p["chip"],p["line"],6)
-        b+=f'<circle class="pulse" cx="573" cy="{y+15}" r="5" fill="{p["mint"]}"/>'
+        b+=f'<rect class="stage" style="animation-delay:{i*1.55}s" x="589" y="{y}" width="223" height="30" rx="6" fill="none" stroke="{p["mint"]}" stroke-width="1.5" stroke-opacity="0"/>'
+        b+=f'<circle class="pulse" style="animation-delay:{i*.45}s" cx="573" cy="{y+15}" r="5" fill="{p["mint"]}"/>' 
         b+=t(600,y+20,lab,p["ink"],12,600,True)
         b+=t(800,y+20,num,p["faint"],11,500,True,"end")
+    b+=f'<circle class="packet" cx="573" cy="132" r="3.5" fill="{p["ink"]}" stroke="{p["mint"]}" stroke-width="1.2" opacity="0"/>'
     return svg(w,h,b,DATA["name"]+" | "+DATA["headline"]+" | "+" ".join(DATA["summary"]),True)
 
 def project_card(proj,p):
@@ -77,13 +103,14 @@ def project_card(proj,p):
     a=p[proj["accent"]]
     b=rect(1,1,w-2,h-2,p["panel"],p["line"],13,1.3)
     b+=rect(14,13,5,35,a,r=2)
+    b+=f'<rect class="pulse" x="14" y="13" width="5" height="35" rx="2" fill="{p["ink"]}" opacity=".5"/>' 
     b+=t(30,26,proj["category"],a,10,700,True,spacing="1")
     b+=t(30,53,proj["title"],p["ink"],21,700)
     b+=icon(proj["icon"],365,13,a)
     for i,s in enumerate(proj["lines"]):b+=t(19,83+i*20,s,p["muted"],14)
     b+=line(18,130,402,130,p["line"])
     b+=t(19,153,proj["stack"],p["muted"],10.3,600,True)
-    b+=f'<path d="M389 156l12 -12M389 144h12v12" fill="none" stroke="{a}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    b+=f'<path class="arrow-motion" d="M389 156l12 -12M389 144h12v12" fill="none" stroke="{a}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
     return svg(w,h,b,proj["title"]+". "+" ".join(proj["lines"])+" Tools: "+proj["stack"])
 
 def stack(p):
@@ -102,6 +129,8 @@ def stack(p):
             b+=rect(x,y+10,cw,26,p["chip"],r=5)
             b+=t(x+cw/2,y+27,s,p["ink"],12,550,anchor="middle")
             x+=cw+7
+        for j,bh in enumerate((7,14,21,14,7)):
+            b+=f'<rect class="bar-motion" style="animation-delay:{(i*.27+j*.13):.2f}s" x="{797+j*7}" y="{y+33-bh}" width="3" height="{bh}" rx="1.5" fill="{a}" opacity=".65"/>'
     return svg(w,h,b,"Skills: "+"; ".join(g["title"]+": "+", ".join(g["items"]) for g in DATA["skills"]))
 
 def footer(p):
@@ -110,10 +139,11 @@ def footer(p):
     b+=t(28,36,"Let’s connect.",p["ink"],25,700)
     b+=t(28,63,"Explore my work, case studies and ways to get in touch.",p["muted"],15)
     b+=t(28,91,"PRATEEK.OS",p["mint"],12,700,True,spacing="1.2")
+    b+=f'<rect class="cursor" x="121" y="81" width="6" height="11" rx="1" fill="{p["mint"]}"/>' 
     b+=rect(690,29,143,61,p["chip"],p["line"],9)
     b+=t(705,55,"VISIT",p["mint"],11,700,True)
     b+=t(705,74,"PORTFOLIO",p["ink"],12,600,True)
-    b+=f'<path d="M799 70l17 -17M800 53h16v16" fill="none" stroke="{p["mint"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    b+=f'<path class="arrow-motion" d="M799 70l17 -17M800 53h16v16" fill="none" stroke="{p["mint"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
     return svg(w,h,b,"Let's connect. Visit Prateek OS portfolio.")
 
 def picture(slug,alt,width="100%"):
@@ -135,7 +165,6 @@ def readme():
     parts.append('## Professional background\n\n')
     for org,desc in DATA["experience"]:parts.append(f'- **{org}** — {desc}.\n')
     parts.append('\n<a href="'+DATA["portfolio"]+'">'+picture("footer","Explore my portfolio and get in touch.")+'</a>\n\n')
-    parts.append('<sub>Original Prateek.OS profile artwork and layout; SVG-based README approach inspired by <a href="https://github.com/aahil-khan/aahil-khan">Aahil Khan</a>.</sub>\n')
     return ''.join(parts)
 
 def main():
