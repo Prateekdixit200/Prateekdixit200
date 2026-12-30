@@ -1,12 +1,37 @@
 {
   "public_repos": 15,
-  "stars": null,
-  "followers": null,
-  "contributions": null,
-  "commits": null,
-  "pull_requests": null,
-  "issues": null,
-  "languages": [],
+  "stars": 0,
+  "followers": 0,
+  "contributions": 70,
+  "commits": 56,
+  "pull_requests": 0,
+  "issues": 0,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "count": 3
+    },
+    {
+      "name": "C++",
+      "count": 2
+    },
+    {
+      "name": "CSS",
+      "count": 2
+    },
+    {
+      "name": "Python",
+      "count": 2
+    },
+    {
+      "name": "HTML",
+      "count": 1
+    },
+    {
+      "name": "Jupyter Notebook",
+      "count": 1
+    }
+  ],
   "updated": "2026-12-30",
-  "status": "Awaiting first scheduled API refresh"
+  "status": "Public GitHub API snapshot"
 }
