@@ -3,11 +3,19 @@
 from pathlib import Path
 from html import escape
 import json
+import sys
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"assets"
 DATA=json.loads((ROOT/"profile.json").read_text(encoding="utf-8"))
+STATS=json.loads((ROOT/"profile_stats.json").read_text(encoding="utf-8"))
+SOCIALS=[
+    ("portfolio", "Portfolio", DATA["portfolio"], "window", "mint"),
+    ("linkedin", "LinkedIn", DATA["linkedin"], "network", "blue"),
+    ("leetcode", "LeetCode", DATA["leetcode"], "code", "amber"),
+    ("repositories", "Repositories", f'https://github.com/{DATA["username"]}?tab=repositories', "branch", "mint")
+]
 THEMES={
  "dark":dict(bg="#0B141B",panel="#111F28",line="#2A414B",ink="#EFF8F4",muted="#A9BFC2",faint="#799297",mint="#84E0BC",blue="#8FC7FF",amber="#F1C67A",chip="#182C33"),
  "light":dict(bg="#F5FAF8",panel="#FFFFFF",line="#C4D9D4",ink="#122B30",muted="#405C61",faint="#4E6B70",mint="#087A59",blue="#205FA2",amber="#9A5908",chip="#E7F2EF")
@@ -133,6 +141,71 @@ def stack(p):
             b+=f'<rect class="bar-motion" style="animation-delay:{(i*.27+j*.13):.2f}s" x="{797+j*7}" y="{y+33-bh}" width="3" height="{bh}" rx="1.5" fill="{a}" opacity=".65"/>'
     return svg(w,h,b,"Skills: "+"; ".join(g["title"]+": "+", ".join(g["items"]) for g in DATA["skills"]))
 
+
+def social_button(label,kind,accent,p):
+    w,h=207,48
+    a=p[accent]
+    b=rect(1,1,w-2,h-2,p["panel"],p["line"],9,1.3)
+    b+=rect(10,10,29,28,p["chip"],r=6)
+    glyphs={
+        "window": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13l3 2-3 2M13 17h4"/>',
+        "network": '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.5 7l-4 8.5m7-8.5l4 8.5M7.5 18h9"/>',
+        "code": '<path d="M9 5l-6 7 6 7m6-14l6 7-6 7m-2-16l-2 18"/>',
+        "branch": '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M6 7v10M18 7v2c0 5-12 1-12 6"/>',
+    }
+    b+=f'<g transform="translate(12.5 12)" stroke="{a}" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{glyphs[kind]}</g>'
+    b+=t(49,30,label,p["ink"],15,650)
+    b+=f'<path class="arrow-motion" d="M183 29l10 -10m-10 0h10v10" fill="none" stroke="{a}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    return svg(w,h,b,label)
+
+
+def fmt(v):
+    return "—" if v is None else f"{v:,}"
+
+
+def stats_card(p):
+    w,h=860,279
+    b=rect(1,1,w-2,h-2,p["bg"],p["line"],14,1.3)
+    b+=circ(25,21,3.5,p["mint"])+t(37,25,"PUBLIC GITHUB METRICS",p["mint"],11,700,True,spacing=".7")
+    stamp="AWAITING FIRST SYNC" if STATS.get("status","").startswith("Awaiting") else f'AS OF {STATS["updated"]} UTC'
+    b+=t(839,25,stamp,p["faint"],10.5,500,True,"end")
+    metrics=[("PUBLIC REPOSITORIES","public_repos","mint"),("STARS RECEIVED","stars","amber"),("FOLLOWERS","followers","blue"),("CONTRIBUTIONS · 12 MO","contributions","mint")]
+    for i,(label,key,accent) in enumerate(metrics):
+        x=16+i*208
+        a=p[accent]
+        b+=rect(x,40,202,80,p["panel"],p["line"],8)
+        b+=rect(x+10,50,3,59,a,r=1.5)
+        b+=t(x+21,63,label,a,10.5,700,True)
+        b+=t(x+21,102,fmt(STATS.get(key)),p["ink"],30,750)
+    b+=rect(16,132,402,130,p["panel"],p["line"],8)
+    b+=t(30,154,"CONTRIBUTION BREAKDOWN · 12 MO",p["mint"],10.5,700,True,spacing=".3")
+    for i,(label,key) in enumerate([("Commit contributions","commits"),("Pull requests","pull_requests"),("Issues","issues")]):
+        y=180+i*26
+        b+=t(30,y,label,p["muted"],13,500)
+        b+=t(400,y,fmt(STATS.get(key)),p["ink"],15,700,anchor="end")
+        if i<2: b+=line(30,y+8,400,y+8,p["line"])
+    b+=rect(430,132,414,130,p["panel"],p["line"],8)
+    b+=t(444,154,"PRIMARY LANGUAGES · PUBLIC SOURCE REPOS",p["blue"],10,700,True)
+    langs=STATS.get("languages") or []
+    if not langs:
+        b+=t(444,189,"Awaiting language data",p["muted"],13,500)
+    else:
+        shown=langs[:3]
+        if len(langs)>3:
+            shown=shown+[{"name":"Other","count":sum(l["count"] for l in langs[3:])}]
+        total=sum(l["count"] for l in langs)
+        for i,entry in enumerate(shown):
+            y=174+i*23
+            a=p[["mint","blue","amber","faint"][i]]
+            name=entry["name"] if len(entry["name"])<19 else entry["name"][:17]+"…"
+            b+=t(444,y+9,name,p["ink"],12,550)
+            b+=rect(596,y,181,10,p["chip"],r=3)
+            b+=rect(596,y,max(2,181*entry["count"]/total),10,a,r=3)
+            b+=t(829,y+9,str(entry["count"]),p["muted"],11.5,600,True,"end")
+    desc="Public GitHub metrics: "+", ".join(label+": "+fmt(STATS.get(key)) for label,key,_ in metrics)
+    return svg(w,h,b,desc)
+
+
 def footer(p):
     w,h=860,120
     b=rect(1,1,w-2,h-2,p["panel"],p["line"],14,1.3)
@@ -151,10 +224,13 @@ def picture(slug,alt,width="100%"):
 
 def readme():
     base=f'https://github.com/{DATA["username"]}'
-    parts=[f'<div align="center">\n{picture("hero",DATA["name"]+" — "+DATA["headline"])}\n\n'
-      f'<strong><a href="{DATA["portfolio"]}">Portfolio ↗</a></strong> &nbsp;·&nbsp; '
-      f'<strong><a href="{base}?tab=repositories">Repositories ↗</a></strong>\n</div>\n\n',
-      '## Selected projects\n\nA few practical builds across data analytics, applications and AI workflows.\n\n']
+    parts=[f'<div align="center">\n{picture("hero",DATA["name"]+" — "+DATA["headline"])}\n</div>\n\n<div align="center">\n']
+    for slug,label,url,kind,accent in SOCIALS:
+        parts.append(f'<a href="{url}">{picture("link-"+slug,label,"24%")}</a>\n')
+    parts.append('</div>\n\n<div align="center">\n')
+    parts.append(f'<img src="https://komarev.com/ghpvc/?username={DATA["username"]}&amp;label=PROFILE+VIEWS&amp;color=087a59&amp;style=flat-square" alt="Profile views (approximate view counter)" height="26" />\n')
+    parts.append('</div>\n\n')
+    parts.append('## Selected projects\n\nA few practical builds across data analytics, applications and AI workflows.\n\n')
     for i in range(0,len(DATA["projects"]),2):
         parts.append('<div align="center">\n')
         for pr in DATA["projects"][i:i+2]:
@@ -162,6 +238,8 @@ def readme():
             parts.append(f'<a href="{base}/{pr["repo"]}">{picture(pr["slug"],alt,"49%")}</a>\n')
         parts.append('</div>\n\n')
     parts.append('## Technical toolkit\n\n'+picture("stack","; ".join(g["title"]+": "+", ".join(g["items"]) for g in DATA["skills"]))+'\n\n')
+    parts.append('## GitHub stats\n\n'+picture("stats","GitHub public repository, star, follower, contribution and language statistics")+'\n\n')
+    parts.append('<sub>Public GitHub metrics refresh daily. The language breakdown counts primary languages by non-fork public repository; a dash means data is unavailable.</sub>\n\n')
     parts.append('## Professional background\n\n')
     for org,desc in DATA["experience"]:parts.append(f'- **{org}** — {desc}.\n')
     parts.append('\n<a href="'+DATA["portfolio"]+'">'+picture("footer","Explore my portfolio and get in touch.")+'</a>\n\n')
@@ -170,12 +248,18 @@ def readme():
 def main():
     OUT.mkdir(exist_ok=True)
     for name,p in THEMES.items():
-        assets={"hero":hero(p),"stack":stack(p),"footer":footer(p)}
-        assets.update({pr["slug"]:project_card(pr,p) for pr in DATA["projects"]})
+        if "--stats-only" in sys.argv:
+            assets={"stats":stats_card(p)}
+        else:
+            assets={"hero":hero(p),"stack":stack(p),"footer":footer(p),"stats":stats_card(p)}
+            assets.update({pr["slug"]:project_card(pr,p) for pr in DATA["projects"]})
+            assets.update({"link-"+slug:social_button(label,kind,accent,p)
+                           for slug,label,url,kind,accent in SOCIALS})
         for stem,content in assets.items():
             ET.fromstring(content)
             (OUT/f"{stem}-{name}.svg").write_text(content+"\n",encoding="utf-8")
-    (ROOT/"README.md").write_text(readme(),encoding="utf-8")
+    if "--stats-only" not in sys.argv:
+        (ROOT/"README.md").write_text(readme(),encoding="utf-8")
     print(f"Generated {len(list(OUT.glob('*.svg')))} SVGs and README.md")
 
 if __name__=="__main__":main()

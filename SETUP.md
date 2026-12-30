@@ -24,12 +24,18 @@ If you initialize the remote with a starter README, clone it first and copy thes
 
 ## Customization
 
-- Edit `profile.json` to change your name, featured work, links, skills, or professional background.
+- Edit `profile.json` to change your name, featured work, social links, skills, or professional background.
 - Run `python scripts/render.py` (or `python3 scripts/render.py`) from the repository root to regenerate the SVGs and README.
-- No Python packages, external image servers, personal tokens or GitHub Actions are required.
+- No Python packages or personal access tokens are required. The visitor-count badge uses the Komarev profile-view service, and a GitHub Actions workflow refreshes the public stats SVGs daily.
 - The HTML picture elements switch artwork based on the viewer's light/dark preference. SVG animations include a flowing data packet, sequential workflow signals, animated project icons, toolkit waveforms and a footer cursor. Support may depend on GitHub and browser handling; reduced-motion preferences are respected.
 - No unconfirmed email address or resume URL is publicized. Add them to the navigation after verifying your preferred contact details.
-- No profile view count is included; a third-party tracker is optional.
+- Profile views are approximate badge hits, not verified unique visitors. The counter may be cached. Only the public GitHub username is sent to the badge provider.
+
+## Refresh GitHub stats
+
+The `Refresh GitHub profile stats` workflow uses the repository's own GitHub token to query public metrics and commit only the JSON snapshot and two stats SVG files. It runs daily and can also be started from the Actions tab. GraphQL contribution metrics are optional: if GitHub does not return them, a dash is shown instead of a guessed count.
+
+`python scripts/render.py --stats-only` regenerates just the stats artwork from `profile_stats.json`. Other artwork and README sections are not changed by the scheduled workflow.
 
 ## Notes
 

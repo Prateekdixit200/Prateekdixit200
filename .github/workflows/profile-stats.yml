@@ -1,0 +1,44 @@
+name: Refresh GitHub profile stats
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-stats.yml'
+      - 'scripts/update_stats.py'
+      - 'scripts/render.py'
+      - 'profile.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public GitHub stats and render matching artwork
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update_stats.py
+          python3 scripts/render.py --stats-only
+      - name: Commit changed stats only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile_stats.json assets/stats-dark.svg assets/stats-light.svg
+          if git diff --cached --quiet; then
+            echo "Stats are already up to date."
+          else
+            git commit -m "Refresh public GitHub profile stats"
+            git push origin HEAD:main
+          fi

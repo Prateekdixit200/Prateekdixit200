@@ -1,7 +1,16 @@
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" /><img alt="Prateek Dixit — Data systems · Backend · Applied AI" src="assets/hero-light.svg" width="100%" /></picture>
+</div>
 
-<strong><a href="https://prateek-os-portfolio.vercel.app/">Portfolio ↗</a></strong> &nbsp;·&nbsp; <strong><a href="https://github.com/Prateekdixit200?tab=repositories">Repositories ↗</a></strong>
+<div align="center">
+<a href="https://prateek-os-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/link-portfolio-light.svg" /><img alt="Portfolio" src="assets/link-portfolio-light.svg" width="24%" /></picture></a>
+<a href="https://www.linkedin.com/in/prateek-dixit-17a9b21ba/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/link-linkedin-light.svg" /><img alt="LinkedIn" src="assets/link-linkedin-light.svg" width="24%" /></picture></a>
+<a href="https://leetcode.com/u/Prat_24/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-leetcode-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/link-leetcode-light.svg" /><img alt="LeetCode" src="assets/link-leetcode-light.svg" width="24%" /></picture></a>
+<a href="https://github.com/Prateekdixit200?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-repositories-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/link-repositories-light.svg" /><img alt="Repositories" src="assets/link-repositories-light.svg" width="24%" /></picture></a>
+</div>
+
+<div align="center">
+<img src="https://komarev.com/ghpvc/?username=Prateekdixit200&amp;label=PROFILE+VIEWS&amp;color=087a59&amp;style=flat-square" alt="Profile views (approximate view counter)" height="26" />
 </div>
 
 ## Selected projects
@@ -26,6 +35,12 @@ A few practical builds across data analytics, applications and AI workflows.
 ## Technical toolkit
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" /><img alt="LANGUAGES: Python, SQL, JavaScript; DATA &amp; ANALYTICS: Pandas, NumPy, scikit-learn, Power BI, Excel; DATABASES &amp; ETL: MySQL, PostgreSQL, SQLite, Snowflake, Informatica; APPLICATIONS: FastAPI, Flask, React, SQLAlchemy; CLOUD &amp; AI: BigQuery, Google ADK, Gemini, n8n, Git &amp; GitHub" src="assets/stack-light.svg" width="100%" /></picture>
+
+## GitHub stats
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" /><img alt="GitHub public repository, star, follower, contribution and language statistics" src="assets/stats-light.svg" width="100%" /></picture>
+
+<sub>Public GitHub metrics refresh daily. The language breakdown counts primary languages by non-fork public repository; a dash means data is unavailable.</sub>
 
 ## Professional background
 

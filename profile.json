@@ -5,6 +5,8 @@
   "headline": "Data systems · Backend · Applied AI",
   "summary": ["I turn raw data into useful insights, build APIs,", "and explore agent-powered automation."],
   "portfolio": "https://prateek-os-portfolio.vercel.app/",
+  "linkedin": "https://www.linkedin.com/in/prateek-dixit-17a9b21ba/",
+  "leetcode": "https://leetcode.com/u/Prat_24/",
   "projects": [
     {"slug":"finance","category":"DATA SCIENCE","title":"Personal Finance Tracker","lines":["Investigating overspending with EDA, statistical","testing and leakage-aware model evaluation."],"stack":"PYTHON  /  PANDAS  /  SCIKIT-LEARN","repo":"personal-finance-tracker","icon":"chart","accent":"mint"},
     {"slug":"users","category":"FULL-STACK","title":"User Management System","lines":["A deployed CRUD application with a React UI,","FastAPI REST endpoints and SQLite persistence."],"stack":"REACT  /  FASTAPI  /  SQLALCHEMY","repo":"Crud-app","icon":"api","accent":"blue"},
